@@ -1,0 +1,113 @@
+<mujoco model="Federer Robot">
+<!-- angle="radian"规定文件中所有涉及旋转角度的数值
+meshdir="meshes" (模型目录)
+eulerseq="xyz" (欧拉角顺序)三个数值的旋转顺序
+balanceinertia="true" (惯性平衡修正)
+ -->
+    <compiler angle="radian" meshdir="meshes" eulerseq="xyz" balanceinertia="true"/>
+    <!-- gravity="0 0 -9.81" (重力向量) 
+    timestep="0.002" (仿真步长)$2$ 毫秒是一个非常平衡的行业标准
+    viscosity="1" (粘度 / 阻力)它会产生一个与物体运动速度成正比的反向作用力,消除抖动
+    -->
+    <option gravity="0 0 -9.81" timestep="0.002" viscosity="1"/>
+<!--  视觉灯光-->
+    <visual>
+        <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    </visual>
+<!-- mesh资产 -->
+    <asset>
+        <mesh name="base_link" file="base_link.STL" />
+        <mesh name="link1"     file="link1.STL" />
+        <mesh name="link2"     file="link2.STL" />
+        <mesh name="link3"     file="link3.STL" />
+        <mesh name="link4"     file="link4.STL" />
+        <mesh name="link5"     file="link5.STL" />
+        <mesh name="link6"     file="link6.STL" />
+        <mesh name="end"       file="end.STL" />
+    </asset>
+<!-- <joint>
+damping="2.0" (阻尼)
+armature="0.1" (转子惯量)模拟电机内部转子自身的旋转惯性
+frictionloss="0.5" (静摩擦损失)：启动关节所需的最小力矩
+limited="true"：默认所有关节都受角度限制
+axis="0 0 1"：默认所有关节都围绕自己的 Z 轴旋转
+ -->
+<!-- <geom>
+type="mesh"：默认使用导入的 3D 模型作为形状
+contype="1" conaffinity="1" (碰撞分组)：
+都设为 1 表示这个机器人会和世界上所有同样设为 1 的物体（比如地平面、网球）发生物理碰撞
+friction="0.7 0.1 0.1" (摩擦力)：三个数字分别代表：滑动摩擦、扭转摩擦、滚动摩擦
+ -->
+<!-- 
+<position>控制器默认增益
+kp="1000"，很高的值，意味着你让它转到 10 度，它会非常强硬、快速地达到那个位置。
+kv="100" 
+(速度增益）控制器自带的“减震”。在快要到达目标位置时，它会主动减速，防止电机“冲过头”。
+ -->
+    <default>
+        <joint damping="2.0" armature="0.1" frictionloss="0.5" limited="true" axis="0 0 1"/>
+        <geom type="mesh" contype="1" conaffinity="1" friction="0.7 0.1 0.1"/>
+        <position kp="1000" kv="100"/>
+    </default>
+
+    <worldbody>
+        <light pos="0 0 2" dir="0 0 -1" diffuse="0.8 0.8 0.8"/>
+        <geom type="plane" size="2 2 0.1" rgba="0.9 0.9 0.9 1"/>
+
+        <body name="base_link" pos="0 0 0" euler="0 0 0">
+            <inertial pos="4.9856E-16 -5.4368E-15 0.42145" mass="5.9396" fullinertia="0.096533 0.096533 0.16973 -2.5954E-17 3.0906E-19 -7.6193E-16"/>
+            <geom mesh="base_link" rgba="0.75 0.75 0.75 1"/>
+            
+            <body name="link1" pos="0 0 0.5505" euler="0 0 1.5708">
+                <joint name="joint1" type="hinge" range="-6 6"/>
+                <inertial pos="0.0014937 6.725E-18 0.055025" mass="1.9538" fullinertia="0.0027379 0.003158 0.0034089 5.96E-19 1.015E-19 -1.35E-19"/>
+                <geom mesh="link1" rgba="1 1 1 1"/>
+                
+                <body name="link2" pos="-0.0083 0 0.08" euler="1.5708 0 1.5708">
+                    <joint name="joint2" type="hinge" range="-6 6"/>
+                    <inertial pos="1.431E-16 0.24937 -0.01" mass="1.9555" fullinertia="0.064597 0.0016009 0.066068 -9.395E-18 1.978E-21 2.85E-17"/>
+                    <geom mesh="link2" rgba="1 1 1 1"/>
+                    
+                    <body name="link3" pos="0 0.55 0.011" euler="0 0 3.1416">
+                        <joint name="joint3" type="hinge" range="-6 6"/>
+                        <inertial pos="-2.288E-16 -0.23233 0.018008" mass="1.5669" fullinertia="0.043586 0.0006917 0.04417 -5.741E-18 -7.618E-20 -2.314E-17"/>
+                        <geom mesh="link3" rgba="0.898 0.917 0.929 1"/>
+                        
+                        <body name="link4" pos="0 -0.55 0.01" euler="0 0 2.3562">
+                            <joint name="joint4" type="hinge" range="-6 6" damping="0.5" armature="0.05"/>
+                            <inertial pos="-0.00719 0.00719 -0.0277" mass="0.18239" fullinertia="9.37E-05 9.37E-05 9.87E-05 9.03E-06 1.28E-05 -1.28E-05"/>
+                            <geom mesh="link4" rgba="0.5 0.5 0.5 1"/>
+                            
+                            <body name="link5" pos="-0.0353 0.0353 -0.0145" euler="-1.5708 0.7854 0.7854">
+                                <joint name="joint5" type="hinge" range="-6 6" damping="0.5" armature="0.05"/>
+                                <inertial pos="0.00606 -0.00606 0.0402" mass="0.18239" fullinertia="9.84E-05 9.84E-05 8.93E-05 4.34E-06 -1.28E-05 1.28E-05"/>
+                                <geom mesh="link5" rgba="0.5 0.5 0.5 1"/>
+                                
+                                <body name="link6" pos="0.0222 -0.0222 0.096" euler="1.5708 0.7854 -2.3562">
+                                    <joint name="joint6" type="hinge" range="-6 6" damping="0.2" armature="0.02"/>
+                                    <inertial pos="0 0 0.0221" mass="0.11258" fullinertia="4.14E-05 4.14E-05 4.61E-05 0 -6.97E-21 7.07E-21"/>
+                                    <geom mesh="link6" rgba="0.5 0.5 0.5 1"/>
+                                    
+                                    <body name="end" pos="-0.00044 -0.0015 0.627" euler="2.3562 -1.5708 0">
+                                        <inertial pos="-0.4601 0.00137 0.00076" mass="0.32653" fullinertia="8.44E-05 0.00153 0.00151 -4.95E-08 -4.62E-07 -8.59E-09"/>
+                                        <geom mesh="end" rgba="0.79 0.81 0.93 1"/>
+                                        <site name="hit_point" pos="0 0 0" size="0.01" rgba="1 0 0 1"/>
+                                    </body>
+                                </body>
+                            </body>
+                        </body>
+                    </body>
+                </body>
+            </body>
+        </body>
+    </worldbody>
+
+    <!-- <actuator>
+        <position name="motor1" joint="joint1" ctrlrange="-6 6" forcelimited="true" forcerange="-40 40"/>
+        <position name="motor2" joint="joint2" ctrlrange="-6 6" forcelimited="true" forcerange="-40 40"/>
+        <position name="motor3" joint="joint3" ctrlrange="-6 6" forcelimited="true" forcerange="-40 40"/>
+        <position name="motor4" joint="joint4" ctrlrange="-6 6" forcelimited="true" forcerange="-7 7"/>
+        <position name="motor5" joint="joint5" ctrlrange="-6 6" forcelimited="true" forcerange="-7 7"/>
+        <position name="motor6" joint="joint6" ctrlrange="-6 6" forcelimited="true" forcerange="-7 7"/>
+    </actuator> -->
+</mujoco>

@@ -1,0 +1,86 @@
+<mujoco model="Federer Robot">
+  <!-- angle="radian"规定文件中所有涉及旋转角度的数值
+meshdir="meshes" (模型目录)
+eulerseq="xyz" (欧拉角顺序)三个数值的旋转顺序
+balanceinertia="true" (惯性平衡修正)
+ -->
+  <compiler angle="radian" meshdir="meshes/"/>
+
+  <option viscosity="1">
+    <flag gravity="disable"/>
+  </option>
+
+  <visual>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0"/>
+  </visual>
+
+  <default>
+    <joint limited="true" armature="0.1" damping="2" frictionloss="0.5"/>
+    <geom type="mesh" friction="0.7 0.1 0.1"/>
+    <general biastype="affine" gainprm="1000" biasprm="0 -1000 -100"/>
+  </default>
+
+  <asset>
+    <mesh name="base_link" file="base_link.STL"/>
+    <mesh name="link1" file="link1.STL"/>
+    <mesh name="link2" file="link2.STL"/>
+    <mesh name="link3" file="link3.STL"/>
+    <mesh name="link4" file="link4.STL"/>
+    <mesh name="link5" file="link5.STL"/>
+    <mesh name="link6" file="link6.STL"/>
+    <mesh name="end" file="end.STL"/>
+  </asset>
+
+  <worldbody>
+    <geom size="2 2 0.1" type="plane" rgba="0.9 0.9 0.9 1"/>
+    <light pos="0 0 2" dir="0 0 -1" diffuse="0.8 0.8 0.8"/>
+    <body name="base_link">
+      <inertial pos="0 0 0.42145" quat="0.5 0.5 -0.5 0.5" mass="5.9396" diaginertia="0.16973 0.096533 0.096533"/>
+      <geom rgba="0.75 0.75 0.75 1" mesh="base_link"/>
+      <body name="link1" pos="0 0 0.5505" quat="0.707105 0 0 0.707108">
+        <inertial pos="0.0014937 0 0.055025" quat="0 0.707107 0 0.707107" mass="1.9538" diaginertia="0.0034089 0.003158 0.0027379"/>
+        <joint name="joint1" pos="0 0 0" axis="0 0 1" range="-6 6"/>
+        <geom rgba="1 1 1 1" mesh="link1"/>
+        <body name="link2" pos="-0.0083 0 0.08" quat="-3.89602e-06 0.707107 -1.29867e-06 0.707107">
+          <inertial pos="0 0.24937 -0.01" quat="0.5 0.5 -0.5 0.5" mass="1.9555" diaginertia="0.066068 0.064597 0.0016009"/>
+          <joint name="joint2" pos="0 0 0" axis="0 0 1" range="-6 6"/>
+          <geom rgba="1 1 1 1" mesh="link2"/>
+          <body name="link3" pos="0 0.55 0.011" quat="-3.67321e-06 0 0 1">
+            <inertial pos="0 -0.23233 0.018008" quat="0.5 0.5 -0.5 0.5" mass="1.5669" diaginertia="0.04417 0.043586 0.0006917"/>
+            <joint name="joint3" pos="0 0 0" axis="0 0 1" range="-6 6"/>
+            <geom rgba="0.898 0.917 0.929 1" mesh="link3"/>
+            <body name="link4" pos="0 -0.55 0.01" quat="0.382681 0 0 0.923881">
+              <inertial pos="-0.00719 0.00719 -0.0277" quat="0.178453 0.817279 -0.338528 0.430823" mass="0.18239" diaginertia="0.000111099 0.00010273 7.22713e-05"/>
+              <joint name="joint4" pos="0 0 0" axis="0 0 1" range="-6 6" armature="0.05" damping="0.5"/>
+              <geom mesh="link4"/>
+              <body name="link5" pos="-0.0353 0.0353 -0.0145" quat="0.707106 -0.5 0.500001 -9.18303e-07">
+                <inertial pos="0.00606 -0.00606 0.0402" quat="0.35815 0.325474 -0.134816 0.86465" mass="0.18239" diaginertia="0.000109938 0.00010274 7.34223e-05"/>
+                <joint name="joint5" pos="0 0 0" axis="0 0 1" range="-6 6" armature="0.05" damping="0.5"/>
+                <geom mesh="link5"/>
+                <body name="link6" pos="0.0222 -0.0222 0.096" quat="0.499999 -1.67905e-06 0.707108 -0.5">
+                  <inertial pos="0 0 0.0221" quat="0.5 0.5 -0.5 0.5" mass="0.11258" diaginertia="4.61e-05 4.14e-05 4.14e-05"/>
+                  <joint name="joint6" pos="0 0 0" axis="0 0 1" range="-6 6" armature="0.02" damping="0.2"/>
+                  <geom mesh="link6"/>
+                  <body name="end" pos="0 0 0.627" quat="-2.59734e-06 0.707105 -2.59735e-06 0.707108">
+                    <inertial pos="-0.4601 0.00137 0.00076" quat="0.50018 0.499803 0.500035 0.499982" mass="0.32653" diaginertia="0.00153 0.00151 8.43998e-05"/>
+                    <geom rgba="0.79 0.81 0.93 1" mesh="end"/>
+                    <site name="hit_point" pos="0 0 0" size="0.01" rgba="1 0 0 1"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="motor1" joint="joint1" ctrlrange="-6 6" forcelimited="true" forcerange="-40 40"/>
+    <general name="motor2" joint="joint2" ctrlrange="-6 6" forcelimited="true" forcerange="-40 40"/>
+    <general name="motor3" joint="joint3" ctrlrange="-6 6" forcelimited="true" forcerange="-40 40"/>
+    <general name="motor4" joint="joint4" ctrlrange="-6 6" forcelimited="true" forcerange="-7 7"/>
+    <general name="motor5" joint="joint5" ctrlrange="-6 6" forcelimited="true" forcerange="-7 7"/>
+    <general name="motor6" joint="joint6" ctrlrange="-6 6" forcelimited="true" forcerange="-7 7"/>
+  </actuator>
+</mujoco>

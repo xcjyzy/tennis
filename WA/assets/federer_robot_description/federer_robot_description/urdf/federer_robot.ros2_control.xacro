@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="federer_robot_ros2_control" params="name">
+    
+  <ros2_control name="DMHardwareInterface" type="system">
+    <hardware>
+      <plugin>DM_Driver/DMHardwareInterface</plugin>
+      <param name="port">/dev/ttyACM0</param>
+      <param name="baudrate">921600</param>
+    </hardware>
+    <joint name="joint1">
+      <command_interface name="position">
+        <param name="min">-6.28</param>
+        <param name="max">6.28</param>
+      </command_interface>
+      <command_interface name="velocity">
+        <param name="min">-30</param>
+        <param name="max">30</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+      <!-- can_id = slave_id (十进制) -->
+      <param name="can_id">1</param>
+      <!-- mst_id = master_id (十进制, 0x11=17) -->
+      <param name="mst_id">17</param>
+      <param name="type">DM8009</param>
+      <!-- 位置模式下的速度上限 (rad/s)，速度模式下不用 -->
+      <param name="vel_limit">0.1</param>
+    </joint>
+    <joint name="joint2">
+      <command_interface name="position">
+        <param name="min">-1.57</param>
+        <param name="max">1.57</param>
+      </command_interface>
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+      <!-- can_id = slave_id (十进制) -->
+      <param name="can_id">2</param>
+      <!-- mst_id = master_id (十进制, 0x11=17) -->
+      <param name="mst_id">17</param>
+      <param name="type">DM8009</param>
+      <!-- 位置模式下的速度上限 (rad/s)，速度模式下不用 -->
+      <param name="vel_limit">0.1</param>
+    </joint>
+    <joint name="joint3">
+      <command_interface name="position">
+        <param name="min">-2.7</param>
+        <param name="max">2.7</param>
+      </command_interface>
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+      <!-- can_id = slave_id (十进制) -->
+      <param name="can_id">3</param>
+      <!-- mst_id = master_id (十进制, 0x11=17) -->
+      <param name="mst_id">17</param>
+      <param name="type">DM8009</param>
+      <!-- 位置模式下的速度上限 (rad/s)，速度模式下不用 -->
+      <param name="vel_limit">0.1</param>
+    </joint>
+    <joint name="joint4">
+      <command_interface name="position">
+        <param name="min">-1.5</param>
+        <param name="max">1.5</param>
+      </command_interface>
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+      <!-- can_id = slave_id (十进制) -->
+      <param name="can_id">4</param>
+      <!-- mst_id = master_id (十进制, 0x11=17) -->
+      <param name="mst_id">17</param>
+      <param name="type">DM4310</param>
+      <!-- 位置模式下的速度上限 (rad/s)，速度模式下不用 -->
+      <param name="vel_limit">1.0</param>
+    </joint>
+    <joint name="joint5">
+      <command_interface name="position">
+        <param name="min">-1.5</param>
+        <param name="max">1.5</param>
+      </command_interface>
+      <command_interface name="velocity">
+        <param name="min">-30</param>
+        <param name="max">30</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+      <!-- can_id = slave_id (十进制) -->
+      <param name="can_id">5</param>
+      <!-- mst_id = master_id (十进制, 0x11=17) -->
+      <param name="mst_id">17</param>
+      <param name="type">DM4310</param>
+      <!-- 位置模式下的速度上限 (rad/s)，速度模式下不用 -->
+      <param name="vel_limit">1.0</param>
+    </joint>
+    <joint name="joint6">
+      <command_interface name="position">
+        <param name="min">-6.28</param>
+        <param name="max">6.28</param>
+      </command_interface>
+      <command_interface name="velocity">
+        <param name="min">-30</param>
+        <param name="max">30</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+      <!-- can_id = slave_id (十进制) -->
+      <param name="can_id">6</param>
+      <!-- mst_id = master_id (十进制, 0x11=17) -->
+      <param name="mst_id">17</param>
+      <param name="type">DM4310</param>
+      <!-- 位置模式下的速度上限 (rad/s)，速度模式下不用 -->
+      <param name="vel_limit">1.0</param>
+    </joint>
+  </ros2_control>
+
+  </xacro:macro>
+</robot>
